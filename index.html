@@ -3,366 +3,319 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wealth Day｜一页纸财富操作手册 · 自由月数计算器</title>
-  <meta name="description" content="3 分钟算清你的自由月数、完成归零审计与 6 题投资者自测，一键生成可打印的《一页纸个人财富操作手册》与《暴跌信》。100% 本地计算，数据永不上传。">
+  <title>Wealth Day — 自由，以月计算</title>
+  <meta name="description" content="不算账户余额，只算你能说「不」的月数。3 分钟生成一页纸个人财富操作手册与脱敏晒图卡，100% 本地计算。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Wealth Day｜不算账户余额，只算你能说「不」的月数">
-  <meta property="og:description" content="3 分钟算清自由月数、归零排雷、6 题投资者自测，一键生成《一页纸财富操作手册》和脱敏晒图卡。100% 本地计算，数据永不上传。">
+  <meta property="og:title" content="Wealth Day — 自由，以月计算">
+  <meta property="og:description" content="不算账户余额，只算你能对不想干的事说「不」的月数。100% 本地计算，数据永不上传。">
   <meta property="og:image" content="https://fangx-ai.github.io/wealth-day/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Wealth Day｜一页纸财富操作手册 · 自由月数计算器">
-  <meta name="twitter:description" content="3 分钟算清自由月数、完成归零审计与 6 题自测，一键导出打印版手册与脱敏晒图卡。100% 浏览器本地计算。">
+  <meta name="twitter:title" content="Wealth Day — 自由，以月计算">
+  <meta name="twitter:description" content="3 分钟算清自由月数、完成归零审计与 6 题自测，一键生成《一页纸财富操作手册》。">
   <meta name="twitter:image" content="https://fangx-ai.github.io/wealth-day/og-cover.jpg">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141413'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F8F6F1' font-family='Georgia,serif' font-size='34' font-weight='700'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D1D1F'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='-apple-system,sans-serif' font-size='32' font-weight='700'%3EW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <!-- Sticky Topbar -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-mark">Wealth Day</span>
-        <span class="brand-tag" data-i18n="brandTag">一页纸财富操作手册</span>
       </div>
       <div class="topbar-controls">
-        <div class="seg-btn" role="group" aria-label="Currency">
-          <button type="button" id="cur-cny" class="active" data-currency="CNY">¥ CNY</button>
-          <button type="button" id="cur-usd" data-currency="USD">$ USD</button>
+        <div class="text-toggle" role="group" aria-label="Currency">
+          <button type="button" id="cur-cny" class="active" data-currency="CNY">¥</button>
+          <button type="button" id="cur-usd" data-currency="USD">$</button>
         </div>
-        <div class="seg-btn" role="group" aria-label="Language">
-          <button type="button" id="lang-zh" class="active" data-lang="zh">中文</button>
+        <div class="text-toggle" role="group" aria-label="Language">
+          <button type="button" id="lang-zh" class="active" data-lang="zh">中</button>
           <button type="button" id="lang-en" data-lang="en">EN</button>
         </div>
-        <button type="button" class="ghost-btn" id="btn-demo" data-i18n="btnDemo">填入示例</button>
-        <button type="button" class="ghost-btn" id="btn-reset" data-i18n="btnReset">清空</button>
+        <button type="button" class="link-btn" id="btn-demo" data-i18n="btnDemo">示例</button>
+        <button type="button" class="link-btn" id="btn-reset" data-i18n="btnReset">重置</button>
       </div>
     </div>
   </header>
 
-  <!-- Live KPI Ribbon -->
-  <div class="kpi-ribbon">
-    <div class="kpi-inner">
-      <div class="kpi-item">
-        <span class="kpi-label" data-i18n="kpiRunway">自由月数 / 现金跑道</span>
-        <span class="kpi-value" id="kpi-runway">0.0 个月</span>
-      </div>
-      <div class="kpi-item">
-        <span class="kpi-label" data-i18n="kpiSavings">真实储蓄率</span>
-        <span class="kpi-value" id="kpi-savings">0.0%</span>
-      </div>
-      <div class="kpi-item">
-        <span class="kpi-label" data-i18n="kpiAudit">归零审计排雷</span>
-        <span class="kpi-value" id="kpi-audit">5 / 5 通过</span>
-      </div>
-      <div class="kpi-item">
-        <span class="kpi-label" data-i18n="kpiType">投资者定位</span>
-        <span class="kpi-value" id="kpi-type">待自测</span>
-      </div>
-    </div>
-  </div>
-
   <main class="container">
-    <!-- Editorial Hero -->
     <section class="hero">
-      <div class="hero-kicker" data-i18n="heroKicker">灵感源自 X 2000 万阅读长文《How to master the game of money》</div>
-      <h1 data-i18n="heroTitle">不算账户余额，只算你能对不想干的事说「不」的月数。</h1>
-      <p class="hero-sub" data-i18n="heroSub">花 3 分钟填完你的真实账单与风控底线，直接生成一张可打印的《一页纸财富操作手册》、一封《暴跌 30% 拆开的信》，以及一张脱敏可晒的自由月数卡片。</p>
-      <div class="hero-actions">
-        <span class="privacy-pill" data-i18n="privacyNote">🔒 100% 浏览器本地计算 · 无需登录 · 你的数字永不上传服务器</span>
+      <h1 data-i18n="heroTitle">自由，以月计算。</h1>
+      <p class="hero-sub" data-i18n="heroSub">不算账户余额，只算你能对不想干的事说「不」的时间。所有计算仅在本地浏览器完成，永不上传。</p>
+
+      <div class="live-hero-stat">
+        <div>
+          <div class="hero-meta-label" data-i18n="kpiRunway">当前现金跑道</div>
+          <div class="hero-num-group">
+            <span class="hero-num" id="kpi-runway">3.0</span>
+            <span class="hero-unit" id="kpi-unit" data-i18n="unitMonths">个月</span>
+          </div>
+        </div>
+        <div class="hero-meta-grid">
+          <div class="hero-meta-item">
+            <span class="hero-meta-label" data-i18n="kpiSavings">真实储蓄率</span>
+            <span class="hero-meta-val" id="kpi-savings">33.3%</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label" data-i18n="kpiAudit">归零排雷</span>
+            <span class="hero-meta-val" id="kpi-audit">4 / 5</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label" data-i18n="kpiType">投资者定位</span>
+            <span class="hero-meta-val" id="kpi-type">指数定投型</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 5-Step Navigation -->
-    <nav class="stepper" aria-label="Steps">
-      <button type="button" class="step-tab active" data-step="1">
-        <span class="step-num">STEP 01</span>
-        <span class="step-title" data-i18n="step1">算清自由月数</span>
-      </button>
-      <button type="button" class="step-tab" data-step="2">
-        <span class="step-num">STEP 02</span>
-        <span class="step-title" data-i18n="step2">归零审计排雷</span>
-      </button>
-      <button type="button" class="step-tab" data-step="3">
-        <span class="step-num">STEP 03</span>
-        <span class="step-title" data-i18n="step3">诚实之镜自测</span>
-      </button>
-      <button type="button" class="step-tab" data-step="4">
-        <span class="step-num">STEP 04</span>
-        <span class="step-title" data-i18n="step4">足够线与暴跌信</span>
-      </button>
-      <button type="button" class="step-tab" data-step="5">
-        <span class="step-num">STEP 05</span>
-        <span class="step-title" data-i18n="step5">一页纸手册 &amp; 晒图</span>
-      </button>
-    </nav>
+    <div class="stepper-wrap">
+      <nav class="stepper" aria-label="Steps">
+        <button type="button" class="step-tab active" data-step="1" data-i18n="step1">1 底账</button>
+        <button type="button" class="step-tab" data-step="2" data-i18n="step2">2 排雷</button>
+        <button type="button" class="step-tab" data-step="3" data-i18n="step3">3 自测</button>
+        <button type="button" class="step-tab" data-step="4" data-i18n="step4">4 底线</button>
+        <button type="button" class="step-tab" data-step="5" data-i18n="step5">5 手册</button>
+      </nav>
+    </div>
 
-    <!-- PANEL 1: Balance Sheet & Freedom Months -->
+    <!-- STEP 1 -->
     <section class="panel active" id="panel-1">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 data-i18n="p1Title">1. 算清你的真实底账</h2>
-            <p data-i18n="p1Desc">别用想象中的预算，去翻过去 3 个月的真实账单。净资产、现金跑道和储蓄率会实时计算。</p>
-          </div>
+      <div class="section-card">
+        <div class="section-head">
+          <h2 data-i18n="p1Title">算清真实底账</h2>
+          <p data-i18n="p1Desc">按过去 3 个月的真实账单填写，而非想象中的预算。</p>
         </div>
         <div class="form-grid">
           <div class="field">
             <label><span data-i18n="fIncome">税后月收入</span><span class="hint" data-i18n="fIncomeHint">到手现金</span></label>
-            <div class="input-wrap"><span class="input-prefix sym">¥</span><input type="number" id="in-income" min="0" step="500" placeholder="15000"></div>
+            <div class="input-wrap"><span class="input-prefix sym">¥</span><input type="number" id="in-income" min="0" step="500"></div>
           </div>
           <div class="field">
-            <label><span data-i18n="fSpend">月真实总花销</span><span class="hint" data-i18n="fSpendHint">房租+吃喝+订阅+账单</span></label>
-            <div class="input-wrap"><span class="input-prefix sym">¥</span><input type="number" id="in-spend" min="0" step="500" placeholder="10000"></div>
+            <label><span data-i18n="fSpend">月真实总花销</span><span class="hint" data-i18n="fSpendHint">房租、饮食、订阅、账单</span></label>
+            <div class="input-wrap"><span class="input-prefix sym">¥</span><input type="number" id="in-spend" min="0" step="500"></div>
           </div>
           <div class="field">
-            <label><span data-i18n="fCash">随时可动用现金</span><span class="hint" data-i18n="fCashHint">活期 / 货基（一周内可取）</span></label>
-            <div class="input-wrap"><span class="input-prefix sym">¥</span><input type="number" id="in-cash" min="0" step="1000" placeholder="30000"></div>
+            <label><span data-i18n="fCash">随时可动用现金</span><span class="hint" data-i18n="fCashHint">一周内可取出</span></label>
+            <div class="input-wrap"><span class="input-prefix sym">¥</span><input type="number" id="in-cash" min="0" step="1000"></div>
           </div>
           <div class="field">
-            <label><span data-i18n="fInvest">可投资资产</span><span class="hint" data-i18n="fInvestHint">指数基金 / 股票 / 债券等</span></label>
-            <div class="input-wrap"><span class="input-prefix sym">¥</span><input type="number" id="in-invest" min="0" step="1000" placeholder="80000"></div>
+            <label><span data-i18n="fInvest">可投资资产</span><span class="hint" data-i18n="fInvestHint">指数、股票、债券</span></label>
+            <div class="input-wrap"><span class="input-prefix sym">¥</span><input type="number" id="in-invest" min="0" step="1000"></div>
           </div>
           <div class="field">
-            <label><span data-i18n="fDebt">总负债（不含正常月付）</span><span class="hint" data-i18n="fDebtHint">信用卡分期 / 消费贷 / 车贷等</span></label>
-            <div class="input-wrap"><span class="input-prefix sym">¥</span><input type="number" id="in-debt" min="0" step="1000" placeholder="0"></div>
+            <label><span data-i18n="fDebt">总负债</span><span class="hint" data-i18n="fDebtHint">分期、消费贷、车贷</span></label>
+            <div class="input-wrap"><span class="input-prefix sym">¥</span><input type="number" id="in-debt" min="0" step="1000"></div>
           </div>
           <div class="field">
-            <label><span data-i18n="fRunwayTarget">目标现金跑道（月）</span><span class="hint" data-i18n="fRunwayTargetHint">稳定工作建议 3，自由职业建议 6</span></label>
-            <input type="number" id="in-runway-target" min="1" max="36" step="1" value="6">
+            <label><span data-i18n="fRunwayTarget">目标现金跑道（月）</span><span class="hint" data-i18n="fRunwayTargetHint">稳定工作 3，自由职业 6</span></label>
+            <input type="number" id="in-runway-target" min="1" max="36" step="1">
           </div>
         </div>
       </div>
 
-      <!-- Double Leverage Simulator -->
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 data-i18n="levTitle">为什么「砍掉固定开销」比「加薪」双倍加速自由？</h2>
-            <p data-i18n="levDesc">拖动滑块试试看：加薪只扩大分子，砍掉固定开销同时缩小分母、扩大分子。</p>
-          </div>
+      <div class="section-card">
+        <div class="section-head">
+          <h2 data-i18n="levTitle">砍固定开销，比加薪快一倍</h2>
+          <p data-i18n="levDesc">加薪只增大分子；降低固定开销同时缩小分母、增大分子。</p>
         </div>
-        <div class="leverage-box">
-          <div class="slider-row">
-            <strong data-i18n="levSliderLabel">每月调整金额：</strong>
-            <input type="range" id="in-delta" min="500" max="10000" step="500" value="2000">
-            <strong id="delta-display" style="font-family:var(--font-mono);min-width:90px;text-align:right;">¥2,000</strong>
+        <div class="slider-row">
+          <span class="slider-label" data-i18n="levSliderLabel">每月调整</span>
+          <input type="range" id="in-delta" min="500" max="10000" step="500">
+          <span class="slider-val" id="delta-display">¥2,000</span>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-col">
+            <div class="compare-tag" data-i18n="cmpBase">现状不变</div>
+            <div class="compare-big" id="cmp-base-now">3.0 个月</div>
+            <div class="compare-sub" id="cmp-base-1y">1 年后 9.0 个月</div>
           </div>
-          <div class="compare-grid">
-            <div class="compare-col">
-              <div class="compare-tag" data-i18n="cmpBase">现状不变</div>
-              <div class="compare-big" id="cmp-base-now">3.0 个月</div>
-              <div class="compare-sub" id="cmp-base-1y">1 年后自由月数：9.0 个月</div>
-            </div>
-            <div class="compare-col">
-              <div class="compare-tag" data-i18n="cmpRaise">税后加薪 +Δ（单倍杠杆）</div>
-              <div class="compare-big" id="cmp-raise-now">3.0 个月</div>
-              <div class="compare-sub" id="cmp-raise-1y">1 年后自由月数：11.4 个月</div>
-            </div>
-            <div class="compare-col highlight">
-              <div class="compare-tag" data-i18n="cmpCut">砍掉固定开销 -Δ（双倍杠杆）</div>
-              <div class="compare-big" id="cmp-cut-now">3.75 个月</div>
-              <div class="compare-sub" id="cmp-cut-1y">1 年后自由月数：14.25 个月</div>
-            </div>
+          <div class="compare-col">
+            <div class="compare-tag" data-i18n="cmpRaise">加薪 +Δ（单倍）</div>
+            <div class="compare-big" id="cmp-raise-now">3.0 个月</div>
+            <div class="compare-sub" id="cmp-raise-1y">1 年后 11.4 个月</div>
+          </div>
+          <div class="compare-col highlight">
+            <div class="compare-tag" data-i18n="cmpCut">降开销 -Δ（双倍）</div>
+            <div class="compare-big" id="cmp-cut-now">3.75 个月</div>
+            <div class="compare-sub" id="cmp-cut-1y">1 年后 14.25 个月</div>
           </div>
         </div>
       </div>
 
       <div class="step-footer">
         <span></span>
-        <button type="button" class="btn-primary" data-goto="2" data-i18n="nextStep2">下一步：归零审计排雷 →</button>
+        <button type="button" class="btn-primary" data-goto="2" data-i18n="nextStep2">下一步：归零排雷</button>
       </div>
     </section>
 
-    <!-- PANEL 2: Zero Audit & 50% Stress Test -->
+    <!-- STEP 2 -->
     <section class="panel" id="panel-2">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 data-i18n="p2Title">2. 归零审计（Zero Audit）</h2>
-            <p data-i18n="p2Desc">任何一连串漂亮的正收益，乘以一个零都是零。先排查能让你被迫在底部割肉的 5 颗雷。</p>
-          </div>
+      <div class="section-card">
+        <div class="section-head">
+          <h2 data-i18n="p2Title">归零审计</h2>
+          <p data-i18n="p2Desc">任何漂亮的正收益乘以零都是零。先排除会逼你在底部割肉的 5 个隐患。</p>
         </div>
-        <div class="audit-list" id="audit-list">
-          <!-- Rendered by JS -->
-        </div>
+        <div class="audit-list" id="audit-list"></div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 data-i18n="stressTitle">50% 暴跌压力测试</h2>
-            <p data-i18n="stressDesc">伯克希尔历史上腰斩过 3 次。别发誓“到时候我会扛住”，盯着下面这个真实数字诚实问自己。</p>
-          </div>
+      <div class="section-card">
+        <div class="section-head">
+          <h2 data-i18n="stressTitle">50% 暴跌压力测试</h2>
+          <p data-i18n="stressDesc">伯克希尔历史上腰斩过三次。面对真实数字，诚实回答。</p>
         </div>
         <div class="stress-box">
           <div>
-            <div style="font-size:13px;font-weight:700;color:var(--ink-muted);" data-i18n="stressPrompt">如果明天醒来，你的投资账户腰斩 50%，直接蒸发：</div>
+            <div style="font-size:13px;color:var(--ink-secondary);" data-i18n="stressPrompt">若投资账户明天腰斩，账面直接蒸发</div>
             <div class="stress-num" id="stress-loss">-¥40,000</div>
-            <div style="font-size:14px;color:var(--ink-soft);margin-top:6px;" id="stress-remain">账户从 ¥80,000 跌到 ¥40,000（需要上涨 +100% 才能回本）</div>
+            <div style="font-size:13px;color:var(--ink-secondary);" id="stress-remain"></div>
           </div>
-          <div>
-            <div style="font-size:14px;font-weight:700;margin-bottom:10px;" data-i18n="stressAsk">你能睡着觉且绝不割肉吗？</div>
+          <div style="min-width:220px;">
+            <div style="font-size:13px;font-weight:600;margin-bottom:10px;" data-i18n="stressAsk">你能安稳入睡且不割肉吗？</div>
             <div class="toggle-pair" style="width:100%;">
-              <button type="button" id="stress-yes" class="active-safe" style="flex:1;padding:10px;" data-i18n="stressYes">能扛住</button>
-              <button type="button" id="stress-no" style="flex:1;padding:10px;" data-i18n="stressNo">会崩溃（需减仓）</button>
+              <button type="button" id="stress-yes" class="active-safe" style="flex:1;" data-i18n="stressYes">能扛住</button>
+              <button type="button" id="stress-no" style="flex:1;" data-i18n="stressNo">会崩溃</button>
             </div>
-            <p id="stress-advice" style="font-size:12px;color:var(--ink-soft);margin-top:10px;"></p>
+            <p id="stress-advice" style="font-size:12px;color:var(--ink-secondary);margin-top:10px;"></p>
           </div>
         </div>
       </div>
 
       <div class="step-footer">
-        <button type="button" class="btn-secondary" data-goto="1" data-i18n="prev">← 上一步</button>
-        <button type="button" class="btn-primary" data-goto="3" data-i18n="nextStep3">下一步：诚实之镜自测 →</button>
+        <button type="button" class="btn-secondary" data-goto="1" data-i18n="prev">上一步</button>
+        <button type="button" class="btn-primary" data-goto="3" data-i18n="nextStep3">下一步：诚实之镜</button>
       </div>
     </section>
 
-    <!-- PANEL 3: The Honest Mirror -->
+    <!-- STEP 3 -->
     <section class="panel" id="panel-3">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 data-i18n="p3Title">3. 诚实之镜（6 道自测题）</h2>
-            <p data-i18n="p3Desc">最贵的错误，就是拿着 3 分的水平去装 12 分的大神。选出最符合你真实行为的选项。</p>
-          </div>
+      <div class="section-card">
+        <div class="section-head">
+          <h2 data-i18n="p3Title">诚实之镜</h2>
+          <p data-i18n="p3Desc">最昂贵的错误，是拿着 3 分的能力装 12 分的大师。</p>
         </div>
-        <div class="quiz-list" id="quiz-list">
-          <!-- Rendered by JS -->
-        </div>
+        <div class="quiz-list" id="quiz-list"></div>
         <div class="mirror-result">
           <div>
-            <div style="font-size:12px;font-weight:700;color:var(--ink-muted);" data-i18n="mirrorYourType">你的投资者定位</div>
-            <div class="mirror-badge" id="mirror-type-title">指数定投型 (0 / 12 分)</div>
-            <p id="mirror-type-desc" style="font-size:14px;color:var(--ink-soft);margin-top:4px;"></p>
+            <div class="hero-meta-label" data-i18n="mirrorYourType">投资者定位</div>
+            <div class="mirror-badge" id="mirror-type-title">指数定投型 (3 / 12)</div>
+            <p id="mirror-type-desc" style="font-size:14px;color:var(--ink-secondary);margin-top:4px;"></p>
           </div>
-          <div style="text-align:right;min-width:190px;">
-            <div style="font-size:12px;font-weight:700;color:var(--ink-muted);" data-i18n="mirrorAlloc">建议资产分层</div>
-            <div id="mirror-alloc-text" style="font-size:14px;font-weight:700;color:var(--green);margin-top:4px;"></div>
+          <div style="text-align:right;min-width:200px;">
+            <div class="hero-meta-label" data-i18n="mirrorAlloc">建议结构</div>
+            <div id="mirror-alloc-text" style="font-size:14px;font-weight:600;color:var(--green);margin-top:4px;"></div>
           </div>
         </div>
       </div>
 
       <div class="step-footer">
-        <button type="button" class="btn-secondary" data-goto="2" data-i18n="prev">← 上一步</button>
-        <button type="button" class="btn-primary" data-goto="4" data-i18n="nextStep4">下一步：足够线与暴跌信 →</button>
+        <button type="button" class="btn-secondary" data-goto="2" data-i18n="prev">上一步</button>
+        <button type="button" class="btn-primary" data-goto="4" data-i18n="nextStep4">下一步：足够线与暴跌信</button>
       </div>
     </section>
 
-    <!-- PANEL 4: Enough & Crash Letter -->
+    <!-- STEP 4 -->
     <section class="panel" id="panel-4">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 data-i18n="p4Title">4. 写下你的「足够宣言」与「暴跌信」</h2>
-            <p data-i18n="p4Desc">暴跌那天手抖的人，和今天冷静看屏幕的你不是同一个人。趁清醒把死规矩提前写好。</p>
-          </div>
+      <div class="section-card">
+        <div class="section-head">
+          <h2 data-i18n="p4Title">足够宣言与暴跌信</h2>
+          <p data-i18n="p4Desc">暴跌那天恐慌的你，与今天冷静的你不是同一个人。现在把规矩定死。</p>
         </div>
         <div class="form-grid">
           <div class="field">
-            <label><span data-i18n="fEnoughYears">你想要的「足够」自由年数</span><span class="hint" id="enough-calc-hint">约 ¥120 万</span></label>
-            <input type="number" id="in-enough-years" min="1" max="50" value="10">
+            <label><span data-i18n="fEnoughYears">「足够」自由年数</span><span class="hint" id="enough-calc-hint"></span></label>
+            <input type="number" id="in-enough-years" min="1" max="50">
           </div>
           <div class="field">
-            <label><span data-i18n="fEnoughWhy">拥有足够自由后，你最想做什么？</span></label>
-            <input type="text" id="in-enough-why" placeholder="自由选择想做的工作和生活方式">
+            <label><span data-i18n="fEnoughWhy">拥有自由后最想做什么</span></label>
+            <input type="text" id="in-enough-why">
           </div>
           <div class="field">
-            <label><span data-i18n="fPayday">每月自动定投日（发薪日）</span></label>
-            <input type="number" id="in-payday" min="1" max="31" value="10">
+            <label><span data-i18n="fPayday">每月发薪自动定投日</span></label>
+            <input type="number" id="in-payday" min="1" max="31">
           </div>
           <div class="field">
-            <label><span data-i18n="fCrashPct">暴跌信触发回撤线 (%)</span></label>
+            <label><span data-i18n="fCrashPct">暴跌信触发回撤线</span></label>
             <select id="in-crash-pct">
               <option value="20">-20%</option>
-              <option value="30" selected>-30%</option>
+              <option value="30">-30%</option>
               <option value="40">-40%</option>
             </select>
           </div>
           <div class="field">
-            <label><span data-i18n="fCrashCall">卖前必须先打电话给谁？</span></label>
-            <input type="text" id="in-crash-call" placeholder="配偶 / 最好的朋友">
+            <label><span data-i18n="fCrashCall">卖前必须先联系谁</span></label>
+            <input type="text" id="in-crash-call">
           </div>
           <div class="field">
-            <label><span data-i18n="fCrashDays">强制冷静等待天数</span></label>
-            <input type="number" id="in-crash-days" min="1" max="30" value="7">
+            <label><span data-i18n="fCrashDays">强制冷静天数</span></label>
+            <input type="number" id="in-crash-days" min="1" max="30">
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 data-i18n="letterPreviewTitle">你的专属《暴跌信》实时预览</h2>
-            <p data-i18n="letterPreviewDesc">打印出来塞进抽屉，或者置顶在手机备忘录。</p>
-          </div>
+      <div class="section-card">
+        <div class="section-head">
+          <h2 data-i18n="letterPreviewTitle">暴跌信预览</h2>
+          <p data-i18n="letterPreviewDesc">打印封存，或置顶在备忘录里。</p>
         </div>
         <div class="letter-paper" id="letter-preview"></div>
       </div>
 
       <div class="step-footer">
-        <button type="button" class="btn-secondary" data-goto="3" data-i18n="prev">← 上一步</button>
-        <button type="button" class="btn-accent" data-goto="5" data-i18n="nextStep5">生成我的一页纸操作手册 →</button>
+        <button type="button" class="btn-secondary" data-goto="3" data-i18n="prev">上一步</button>
+        <button type="button" class="btn-primary" data-goto="5" data-i18n="nextStep5">生成一页纸手册</button>
       </div>
     </section>
 
-    <!-- PANEL 5: Deliverables (Printable Manual + Share Card + AI Prompt) -->
+    <!-- STEP 5 -->
     <section class="panel" id="panel-5">
-      <div class="card">
-        <div class="card-header no-print">
-          <div>
-            <h2 data-i18n="p5Title">5. 你的《一页纸个人财富操作手册》</h2>
-            <p data-i18n="p5Desc">一键打印贴在桌边，或者导出高清 PNG / 复制带真实数据的 AI 深度诊断提示词。</p>
-          </div>
+      <div class="section-card">
+        <div class="section-head no-print">
+          <h2 data-i18n="p5Title">个人财富操作手册</h2>
+          <p data-i18n="p5Desc">一年只花一天，把底线写在一页纸上。</p>
         </div>
 
         <div class="manual-sheet" id="manual-sheet">
           <div class="manual-top">
             <div>
-              <div style="font-size:11px;letter-spacing:1.5px;color:#666;font-weight:700;">ANNUAL WEALTH DAY · OPERATING MANUAL</div>
-              <h3 data-i18n="manualHeading">个人财富操作手册（一页纸版）</h3>
+              <div style="font-size:11px;letter-spacing:1.2px;color:var(--ink-tertiary);font-weight:600;margin-bottom:4px;">ANNUAL WEALTH DAY</div>
+              <h3 data-i18n="manualHeading">个人财富操作手册</h3>
             </div>
             <div class="manual-meta" id="manual-dates"></div>
           </div>
           <table class="manual-table" id="manual-table-body"></table>
           <div class="manual-foot">
-            <span data-i18n="manualMotto">原则：你只需要富一次，永远别归零。</span>
-            <span data-i18n="manualSign">签名确认：____________________</span>
+            <span data-i18n="manualMotto">你只需要富一次，永远别归零。</span>
+            <span data-i18n="manualSign">签名：________________</span>
           </div>
         </div>
 
         <div class="btn-row no-print">
-          <button type="button" class="btn-primary" id="btn-print" data-i18n="btnPrint">🖨️ 打印 / 存为 PDF</button>
-          <button type="button" class="btn-accent" id="btn-export-manual" data-i18n="btnExportManual">📥 导出高清手册 PNG</button>
-          <button type="button" class="btn-secondary" id="btn-copy-prompt" data-i18n="btnCopyPrompt">🤖 复制带我数据的 AI 深度体检 Prompt</button>
+          <button type="button" class="btn-primary" id="btn-print" data-i18n="btnPrint">打印 / 存为 PDF</button>
+          <button type="button" class="btn-dark" id="btn-export-manual" data-i18n="btnExportManual">导出手册 PNG</button>
+          <button type="button" class="btn-secondary" id="btn-copy-prompt" data-i18n="btnCopyPrompt">复制 AI 深度体检 Prompt</button>
         </div>
       </div>
 
-      <!-- Privacy-Safe Share Card for X / Xiaohongshu -->
-      <div class="card no-print">
-        <div class="card-header">
-          <div>
-            <h2 data-i18n="shareTitle">隐私脱敏「自由月数」晒图卡片（适合发 X / 小红书）</h2>
-            <p data-i18n="shareDesc">自动隐藏你的具体收入和存款金额，只展示自由月数、储蓄率、排雷状态与投资者定位，放心发评论区。</p>
-          </div>
+      <div class="section-card no-print">
+        <div class="section-head">
+          <h2 data-i18n="shareTitle">隐私脱敏卡片</h2>
+          <p data-i18n="shareDesc">自动隐藏具体收入与存款金额，仅展示自由月数、储蓄率与排雷状态。</p>
         </div>
         <div class="share-preview-wrap">
           <canvas id="share-canvas" width="1200" height="675"></canvas>
-          <div class="btn-row" style="margin-top:4px;">
-            <button type="button" class="btn-accent" id="btn-download-share" data-i18n="btnDownloadShare">📸 下载脱敏晒图卡片 PNG</button>
-          </div>
+          <button type="button" class="btn-dark" id="btn-download-share" data-i18n="btnDownloadShare">保存脱敏卡片 PNG</button>
         </div>
       </div>
 
       <div class="step-footer no-print">
-        <button type="button" class="btn-secondary" data-goto="4" data-i18n="prev">← 返回修改</button>
+        <button type="button" class="btn-secondary" data-goto="4" data-i18n="prev">返回修改</button>
         <button type="button" class="btn-secondary" data-goto="1" data-i18n="backTop">回到第 1 步</button>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span data-i18n="footerCredit">工具由一人公司开发者 <a href="https://x.com/Fangxin95399" target="_blank" rel="noopener">@Fangxin95399</a> 制作 · 致敬 <a href="https://x.com/antibearthesis" target="_blank" rel="noopener">@antibearthesis</a></span>
-    <span data-i18n="footerDisclaimer">纯本地计算，不构成任何投资建议</span>
+    <span data-i18n="footerCredit">Designed by <a href="https://x.com/Fangxin95399" target="_blank" rel="noopener">@Fangxin95399</a> · Inspired by <a href="https://x.com/antibearthesis" target="_blank" rel="noopener">@antibearthesis</a></span>
+    <span data-i18n="footerDisclaimer">纯本地计算 · 不构成投资建议</span>
   </footer>
 
   <div class="toast" id="toast"></div>

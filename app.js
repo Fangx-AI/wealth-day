@@ -55,23 +55,21 @@
   const I18N = {
     zh: {
       brandTag: '一页纸财富操作手册',
-      btnDemo: '填入示例',
-      btnReset: '清空',
-      kpiRunway: '现金跑道 / 自由月数',
+      btnDemo: '示例',
+      btnReset: '重置',
+      kpiRunway: '当前现金跑道',
       kpiSavings: '真实储蓄率',
-      kpiAudit: '归零审计排雷',
+      kpiAudit: '归零排雷',
       kpiType: '投资者定位',
-      heroKicker: '灵感源自 X 2000 万阅读长文《How to master the game of money》',
-      heroTitle: '不算账户余额，只算你能对不想干的事说「不」的月数。',
-      heroSub: '花 3 分钟填完你的真实账单与风控底线，直接生成一张可打印的《一页纸财富操作手册》、一封《暴跌 30% 拆开的信》，以及一张脱敏可晒的自由月数卡片。',
-      privacyNote: '🔒 100% 浏览器本地计算 · 无需登录 · 你的数字永不上传服务器',
-      step1: '算清自由月数',
-      step2: '归零审计排雷',
-      step3: '诚实之镜自测',
-      step4: '足够线与暴跌信',
-      step5: '一页纸手册 & 晒图',
-      p1Title: '1. 算清你的真实底账',
-      p1Desc: '别用想象中的预算，去翻过去 3 个月的真实账单。净资产、现金跑道和储蓄率会实时计算。',
+      heroTitle: '自由，以月计算。',
+      heroSub: '不算账户余额，只算你能对不想干的事说「不」的时间。所有计算仅在本地浏览器完成，永不上传。',
+      step1: '1 底账',
+      step2: '2 排雷',
+      step3: '3 自测',
+      step4: '4 底线',
+      step5: '5 手册',
+      p1Title: '算清真实底账',
+      p1Desc: '按过去 3 个月的真实账单填写，而非想象中的预算。',
       fIncome: '税后月收入',
       fIncomeHint: '到手现金',
       fSpend: '月真实总花销',
@@ -122,15 +120,15 @@
       manualHeading: '个人财富操作手册（一页纸版）',
       manualMotto: '原则：你只需要富一次，永远别归零。',
       manualSign: '签名确认：____________________',
-      btnPrint: '🖨️ 打印 / 存为 PDF',
-      btnExportManual: '📥 导出高清手册 PNG',
-      btnCopyPrompt: '🤖 复制带我数据的 AI 深度体检 Prompt',
-      shareTitle: '隐私脱敏「自由月数」晒图卡片（适合发 X / 小红书）',
-      shareDesc: '自动隐藏你的具体收入和存款金额，只展示自由月数、储蓄率、排雷状态与投资者定位，放心发评论区。',
-      btnDownloadShare: '📸 下载脱敏晒图卡片 PNG',
+      btnPrint: '打印 / 存为 PDF',
+      btnExportManual: '导出手册 PNG',
+      btnCopyPrompt: '复制 AI 深度体检 Prompt',
+      shareTitle: '隐私脱敏卡片',
+      shareDesc: '自动隐藏具体收入与存款金额，仅展示自由月数、储蓄率与排雷状态。',
+      btnDownloadShare: '保存脱敏卡片 PNG',
       backTop: '回到第 1 步',
-      footerCredit: '工具由一人公司开发者 <a href="https://x.com/Fangxin95399" target="_blank" rel="noopener">@Fangxin95399</a> 制作 · 致敬 <a href="https://x.com/antibearthesis" target="_blank" rel="noopener">@antibearthesis</a>',
-      footerDisclaimer: '纯本地计算，不构成任何投资建议',
+      footerCredit: 'Designed by <a href="https://x.com/Fangxin95399" target="_blank" rel="noopener">@Fangxin95399</a> · Inspired by <a href="https://x.com/antibearthesis" target="_blank" rel="noopener">@antibearthesis</a>',
+      footerDisclaimer: '纯本地计算 · 不构成投资建议',
       unitMonths: '个月',
       safe: '安全',
       risk: '有雷',
@@ -143,23 +141,21 @@
     },
     en: {
       brandTag: '1-Page Wealth Operating Manual',
-      btnDemo: 'Load Demo',
+      btnDemo: 'Demo',
       btnReset: 'Reset',
-      kpiRunway: 'Cash Runway / Freedom',
-      kpiSavings: 'True Savings Rate',
+      kpiRunway: 'Cash Runway',
+      kpiSavings: 'Savings Rate',
       kpiAudit: 'Zero Audit',
       kpiType: 'Investor Type',
-      heroKicker: 'Inspired by the 20M-view X Article "How to master the game of money"',
-      heroTitle: 'Measure wealth in months you can say "No" — not account balance.',
-      heroSub: 'Spend 3 minutes with your real numbers. Walk away with a print-ready 1-Page Operating Manual, a personalized Crash Letter, and a privacy-safe card to share.',
-      privacyNote: '🔒 100% Local in Browser · No Login · Your numbers never leave your device',
-      step1: 'Months of Freedom',
-      step2: 'Zero Audit',
-      step3: 'Honest Mirror',
-      step4: 'Enough & Crash Letter',
-      step5: '1-Page Manual & Card',
-      p1Title: '1. Your Real Balance Sheet & Runway',
-      p1Desc: 'Use what you actually spent over the last 3 months, not the budget you wish you lived on.',
+      heroTitle: 'Freedom, measured in months.',
+      heroSub: 'Not your account balance — the time you can afford to say "No." All math stays locally in your browser.',
+      step1: '1 Balance',
+      step2: '2 Audit',
+      step3: '3 Mirror',
+      step4: '4 Rules',
+      step5: '5 Manual',
+      p1Title: 'Your Real Balance Sheet',
+      p1Desc: 'Use what you actually spent over the last 3 months, not an ideal budget.',
       fIncome: 'Monthly Take-Home Pay',
       fIncomeHint: 'After tax',
       fSpend: 'Real Monthly Spending',
@@ -210,15 +206,15 @@
       manualHeading: 'PERSONAL WEALTH OPERATING MANUAL',
       manualMotto: 'Rule: You only have to get rich once. Never hit zero.',
       manualSign: 'Signed: ____________________',
-      btnPrint: '🖨️ Print / Save PDF',
-      btnExportManual: '📥 Export Manual PNG',
-      btnCopyPrompt: '🤖 Copy AI Coach Prompt (With My Numbers)',
-      shareTitle: 'Privacy-Safe Share Card (for X / Social)',
-      shareDesc: 'Hides your exact income and balances — only displays Months of Freedom, Savings Rate, Audit status, and Investor Type.',
-      btnDownloadShare: '📸 Download Share Card PNG',
+      btnPrint: 'Print / Save PDF',
+      btnExportManual: 'Export Manual PNG',
+      btnCopyPrompt: 'Copy AI Coach Prompt',
+      shareTitle: 'Privacy-Safe Card',
+      shareDesc: 'Hides your exact income and balances — only displays Months of Freedom, Savings Rate, and Audit status.',
+      btnDownloadShare: 'Save Card PNG',
       backTop: 'Back to Step 1',
-      footerCredit: 'Built by indie dev <a href="https://x.com/Fangxin95399" target="_blank" rel="noopener">@Fangxin95399</a> · Inspired by <a href="https://x.com/antibearthesis" target="_blank" rel="noopener">@antibearthesis</a>',
-      footerDisclaimer: '100% local calculation. Not financial advice.',
+      footerCredit: 'Designed by <a href="https://x.com/Fangxin95399" target="_blank" rel="noopener">@Fangxin95399</a> · Inspired by <a href="https://x.com/antibearthesis" target="_blank" rel="noopener">@antibearthesis</a>',
+      footerDisclaimer: '100% local · Not financial advice',
       unitMonths: 'mo',
       safe: 'Safe',
       risk: 'Flagged',
@@ -431,26 +427,26 @@
     const meta = getInvestorMeta(c.typeKey, state.lang);
     const u = dict.unitMonths;
 
-    // KPI Ribbon
+    // Hero Centerpiece KPI
     const kpiRunway = document.getElementById('kpi-runway');
-    kpiRunway.textContent = `${c.runwayMonths.toFixed(1)} ${u}`;
-    kpiRunway.className = 'kpi-value ' + (c.runwayMonths >= c.runwayTarget ? 'good' : c.runwayMonths >= 3 ? 'warn' : 'bad');
+    kpiRunway.textContent = c.runwayMonths.toFixed(1);
+    kpiRunway.className = 'hero-num ' + (c.runwayMonths >= c.runwayTarget ? 'good' : c.runwayMonths >= 3 ? 'warn' : 'bad');
 
     const kpiSavings = document.getElementById('kpi-savings');
     kpiSavings.textContent = `${c.savingsRate.toFixed(1)}%`;
-    kpiSavings.className = 'kpi-value ' + (c.savingsRate >= 25 ? 'good' : c.savingsRate >= 10 ? 'warn' : 'bad');
+    kpiSavings.className = 'hero-meta-val ' + (c.savingsRate >= 25 ? 'good' : '');
 
     const kpiAudit = document.getElementById('kpi-audit');
     if (c.totalFlags === 0) {
-      kpiAudit.textContent = `5 / 5 ${dict.auditPassed}`;
-      kpiAudit.className = 'kpi-value good';
+      kpiAudit.textContent = '5 / 5';
+      kpiAudit.className = 'hero-meta-val good';
     } else {
-      kpiAudit.textContent = `${c.totalFlags} ${dict.auditWarn}`;
-      kpiAudit.className = 'kpi-value bad';
+      kpiAudit.textContent = `${5 - c.totalFlags} / 5`;
+      kpiAudit.className = 'hero-meta-val bad';
     }
 
     const kpiType = document.getElementById('kpi-type');
-    kpiType.textContent = `${meta.name} (${c.score}/12)`;
+    kpiType.textContent = meta.name;
 
     // Leverage simulator
     document.getElementById('delta-display').textContent = fmtMoney(c.delta);
@@ -550,125 +546,96 @@
     return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
 
-  // Draw crisp 1200x675 privacy-safe share card on Canvas 2D
+  // Draw Apple-minimalist 1200x675 privacy-safe share card
   function drawShareCard(c, meta) {
     const canvas = document.getElementById('share-canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const W = 1200, H = 675;
 
-    // Warm editorial paper bg
-    ctx.fillStyle = '#F8F6F1';
+    // Pure Apple soft titanium-white gradient
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#FFFFFF');
+    grad.addColorStop(1, '#F5F5F7');
+    ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle grid lines
-    ctx.strokeStyle = 'rgba(20,20,19,0.04)';
-    ctx.lineWidth = 1;
-    for (let x = 0; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    // Quiet eyebrow
+    ctx.fillStyle = '#86868B';
+    ctx.font = '600 18px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText('Wealth Day', 84, 88);
 
-    // Top thick black editorial rule
-    ctx.fillStyle = '#141413';
-    ctx.fillRect(0, 0, W, 12);
+    ctx.textAlign = 'right';
+    ctx.fillText(state.lang === 'zh' ? '具体金额已脱敏隐藏' : 'Balances hidden for privacy', W - 84, 88);
+    ctx.textAlign = 'left';
 
-    // Kicker
-    ctx.fillStyle = '#165B40';
-    ctx.font = '700 18px -apple-system, "Microsoft YaHei", sans-serif';
-    ctx.fillText(state.lang === 'zh' ? 'ANNUAL WEALTH DAY · 隐私脱敏体检卡' : 'ANNUAL WEALTH DAY · PRIVACY-SAFE CARD', 64, 70);
+    // Hairline
+    ctx.fillStyle = 'rgba(0,0,0,0.08)';
+    ctx.fillRect(84, 114, W - 168, 1);
 
-    // Main title
-    ctx.fillStyle = '#141413';
-    ctx.font = '900 42px -apple-system, "Microsoft YaHei", sans-serif';
-    ctx.fillText(state.lang === 'zh' ? '我算清了自己的「自由月数」' : 'My Months of Freedom Checkup', 64, 128);
+    // Monumental Hero Number
+    ctx.fillStyle = '#6E6E73';
+    ctx.font = '500 22px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText(state.lang === 'zh' ? '当前现金跑道（随时能说「不」的时间）' : 'Cash Runway (Time you can say No)', 84, 184);
 
-    // Big Hero Metric Box
-    ctx.fillStyle = '#FFFFFF';
-    ctx.strokeStyle = '#141413';
-    ctx.lineWidth = 2.5;
-    ctx.fillRect(64, 168, 520, 340);
-    ctx.strokeRect(64, 168, 520, 340);
+    const numText = c.runwayMonths.toFixed(1);
+    ctx.fillStyle = '#1D1D1F';
+    ctx.font = '700 156px -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif';
+    ctx.fillText(numText, 78, 344);
+    const numW = ctx.measureText(numText).width;
 
-    ctx.fillStyle = '#7A7872';
-    ctx.font = '700 20px -apple-system, "Microsoft YaHei", sans-serif';
-    ctx.fillText(state.lang === 'zh' ? '当前现金跑道（随时能说「不」的底气）' : 'CURRENT CASH RUNWAY (MONTHS TO SAY NO)', 96, 224);
+    ctx.fillStyle = '#6E6E73';
+    ctx.font = '500 38px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText(state.lang === 'zh' ? '个月' : 'months', 96 + numW, 340);
 
-    ctx.fillStyle = c.runwayMonths >= c.runwayTarget ? '#165B40' : '#C23827';
-    ctx.font = '700 112px Georgia, serif';
-    ctx.fillText(`${c.runwayMonths.toFixed(1)}`, 94, 355);
-
-    ctx.fillStyle = '#141413';
-    ctx.font = '800 32px -apple-system, "Microsoft YaHei", sans-serif';
-    ctx.fillText(state.lang === 'zh' ? '个月' : 'months', 350, 355);
-
-    ctx.fillStyle = '#4A4945';
-    ctx.font = '600 20px -apple-system, "Microsoft YaHei", sans-serif';
+    ctx.fillStyle = '#86868B';
+    ctx.font = '400 21px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
     ctx.fillText(
       state.lang === 'zh'
-        ? `含投资资产总自由月数：${c.totalFreedomMonths.toFixed(1)} 个月`
-        : `Total incl. investments: ${c.totalFreedomMonths.toFixed(1)} months`,
-      96, 422
-    );
-    ctx.fillStyle = '#7A7872';
-    ctx.font = '600 17px -apple-system, "Microsoft YaHei", sans-serif';
-    ctx.fillText(
-      state.lang === 'zh' ? '🔒 具体收入与存款金额已自动隐藏' : '🔒 Exact income & balances hidden',
-      96, 468
+        ? `含投资资产总计 ${c.totalFreedomMonths.toFixed(1)} 个月`
+        : `${c.totalFreedomMonths.toFixed(1)} months including investments`,
+      84, 404
     );
 
-    // Right 3 Metric Strips
-    const rightCards = [
+    // Minimalist 3-column metrics strip separated by hairlines
+    ctx.fillStyle = 'rgba(0,0,0,0.08)';
+    ctx.fillRect(84, 456, W - 168, 1);
+
+    const cols = [
       {
-        label: state.lang === 'zh' ? '真实储蓄率' : 'TRUE SAVINGS RATE',
+        label: state.lang === 'zh' ? '真实储蓄率' : 'Savings Rate',
         val: `${c.savingsRate.toFixed(1)}%`,
-        color: c.savingsRate >= 25 ? '#165B40' : '#9A6B1E',
+        color: c.savingsRate >= 25 ? '#1D8348' : '#1D1D1F',
       },
       {
-        label: state.lang === 'zh' ? '归零审计排雷' : 'ZERO AUDIT STATUS',
-        val: c.totalFlags === 0
-          ? (state.lang === 'zh' ? '5 / 5 全部通过' : '5 / 5 Passed')
-          : (state.lang === 'zh' ? `${c.totalFlags} 颗雷待修复` : `${c.totalFlags} Flag(s) to Fix`),
-        color: c.totalFlags === 0 ? '#165B40' : '#C23827',
+        label: state.lang === 'zh' ? '归零审计' : 'Zero Audit',
+        val: `${5 - c.totalFlags} / 5`,
+        color: c.totalFlags === 0 ? '#1D8348' : '#D93025',
       },
       {
-        label: state.lang === 'zh' ? '诚实之镜投资者定位' : 'HONEST MIRROR TYPE',
+        label: state.lang === 'zh' ? '诚实之镜定位' : 'Investor Type',
         val: `${meta.name} (${c.score}/12)`,
-        color: '#141413',
+        color: '#1D1D1F',
       },
     ];
 
-    rightCards.forEach((rc, idx) => {
-      const y = 168 + idx * 120;
-      ctx.fillStyle = '#FFFFFF';
-      ctx.strokeStyle = '#D8D2C5';
-      ctx.lineWidth = 1.8;
-      ctx.fillRect(616, y, 520, 100);
-      ctx.strokeRect(616, y, 520, 100);
+    cols.forEach((col, i) => {
+      const x = 84 + i * 355;
+      ctx.fillStyle = '#86868B';
+      ctx.font = '500 17px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(col.label, x, 504);
 
-      ctx.fillStyle = '#7A7872';
-      ctx.font = '700 16px -apple-system, "Microsoft YaHei", sans-serif';
-      ctx.fillText(rc.label, 646, y + 36);
-
-      ctx.fillStyle = rc.color;
-      ctx.font = '900 32px -apple-system, "Microsoft YaHei", sans-serif';
-      ctx.fillText(rc.val, 646, y + 78);
+      ctx.fillStyle = col.color;
+      ctx.font = '700 32px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(col.val, x, 548);
     });
 
-    // Bottom editorial footer
-    ctx.strokeStyle = '#D8D2C5';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(64, 560); ctx.lineTo(W - 64, 560); ctx.stroke();
-
-    ctx.fillStyle = '#141413';
-    ctx.font = '800 22px -apple-system, "Microsoft YaHei", sans-serif';
-    ctx.fillText(
-      state.lang === 'zh' ? '你只需要富一次 · 永远别归零' : 'You only have to get rich once. Never hit zero.',
-      64, 612
-    );
-
-    ctx.fillStyle = '#7A7872';
-    ctx.font = '600 18px -apple-system, "Microsoft YaHei", sans-serif';
+    // Quiet bottom signature
+    ctx.fillStyle = '#86868B';
+    ctx.font = '500 17px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText(state.lang === 'zh' ? '你只需要富一次，永远别归零。' : 'You only have to get rich once.', 84, 626);
     ctx.textAlign = 'right';
-    ctx.fillText('Wealth Day Tool · by @Fangxin95399', W - 64, 612);
+    ctx.fillText('fangx-ai.github.io/wealth-day · @Fangxin95399', W - 84, 626);
     ctx.textAlign = 'left';
   }
 
