@@ -2,7 +2,7 @@
 
 # Wealth Day
 
-### Freedom, measured in months. Not account balance.
+### No paycheck. How many months left?
 
 A minimalist, zero-dependency, 100% local web app that turns the 20M-view X essay *"How to master the game of money"* into a 3-minute interactive ritual — ending with your printable **1-Page Operating Manual**, **Dark-Mode Crash Letter**, and **Privacy-Safe Share Card**.
 

@@ -44,8 +44,8 @@
 
   const I18N = {
     zh: {
-      eyebrow: '财富的真正单位',
-      headline: '自由，以月计算。',
+      eyebrow: '3 秒算清',
+      headline: '不上班，你的钱够花几个月？',
       unitMonths: '个月',
       tick3: '3 个月 · 警戒',
       tick6: '6 个月 · 喘息',
@@ -95,8 +95,8 @@
       toastSaved: '脱敏卡片 PNG 已保存',
     },
     en: {
-      eyebrow: 'THE TRUE UNIT OF WEALTH',
-      headline: 'Freedom, in months.',
+      eyebrow: '3-SECOND CHECK',
+      headline: 'No paycheck. How many months left?',
       unitMonths: 'months',
       tick3: '3 mo · Fragile',
       tick6: '6 mo · Safe',
@@ -489,7 +489,7 @@
 
     ctx.fillStyle = '#86868B';
     ctx.font = '500 17px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
-    ctx.fillText(state.lang === 'zh' ? '自由，以月计算。' : 'Freedom, measured in months.', 84, 626);
+    ctx.fillText(state.lang === 'zh' ? '不上班，你的钱够花几个月？' : 'No paycheck. How many months left?', 84, 626);
     ctx.textAlign = 'right';
     ctx.fillText('fangx-ai.github.io/wealth-day · @Fangxin95399', W - 84, 626);
     ctx.textAlign = 'left';
