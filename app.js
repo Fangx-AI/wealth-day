@@ -276,6 +276,14 @@
     document.getElementById('cur-usd').classList.toggle('active', state.currency === 'USD');
   }
 
+  function paintSlider(el) {
+    const min = Number(el.min) || 0;
+    const max = Number(el.max) || 100;
+    const val = Number(el.value) || 0;
+    const pct = Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100));
+    el.style.background = `linear-gradient(to right, #1D1D1F ${pct}%, #E5E5EA ${pct}%)`;
+  }
+
   function syncInputs() {
     const maxCash = state.currency === 'USD' ? 100000 : 300000;
     const maxSpend = state.currency === 'USD' ? 15000 : 50000;
@@ -284,8 +292,10 @@
 
     const rCash = document.getElementById('rng-cash');
     rCash.max = maxCash; rCash.step = stepCash; rCash.value = Math.min(maxCash, state.cash);
+    paintSlider(rCash);
     const rSpend = document.getElementById('rng-spend');
     rSpend.max = maxSpend; rSpend.step = stepSpend; rSpend.value = Math.min(maxSpend, state.spend);
+    paintSlider(rSpend);
 
     document.getElementById('in-cash').value = state.cash;
     document.getElementById('in-spend').value = state.spend;
@@ -315,8 +325,34 @@
       ? `储蓄率 ${c.savingsRate.toFixed(0)}%`
       : `Savings ${c.savingsRate.toFixed(0)}%`;
 
-    // View 2 Audit
-    const auditHtml = AUDIT_LIST[state.lang].map((it) => {
+    // Quiet double-leverage whisper under spend slider
+    const cutAmt = Math.max(state.currency === 'USD' ? 200 : 500, Math.round((c.spend * 0.2) / 500) * 500 || 500);
+    const baseSave = Math.max(0, c.income - c.spend);
+    const base1y = (c.cash + baseSave * 12) / c.spend;
+    const raiseGain = ((c.cash + (baseSave + cutAmt) * 12) / c.spend) - base1y;
+    const cutSpend = Math.max(100, c.spend - cutAmt);
+    const cutGain = ((c.cash + (baseSave + cutAmt) * 12) / cutSpend) - base1y;
+    document.getElementById('leverage-whisper').textContent = state.lang === 'zh'
+      ? `若每月少花 ${fmt(cutAmt)}，1 年后多出 +${cutGain.toFixed(1)} 个月自由（比加薪同等金额多 ${Math.max(0, cutGain - raiseGain).toFixed(1)} 个月）`
+      : `Cutting ${fmt(cutAmt)}/mo adds +${cutGain.toFixed(1)} months in 1 year (+${Math.max(0, cutGain - raiseGain).toFixed(1)} mo faster than a raise).`;
+
+    paintSlider(document.getElementById('rng-cash'));
+    paintSlider(document.getElementById('rng-spend'));
+
+    // View 2 Audit (include auto-checked runway row #1 so 5/5 logic is crystal-clear)
+    const runwayAutoHtml = `
+      <div class="audit-row ${c.runwayFlag ? 'flagged' : ''}">
+        <div class="audit-text">
+          <h4>${state.lang === 'zh' ? `现金跑道（当前 ${c.runway.toFixed(1)} 个月 / 目标 ${c.target} 个月）` : `Cash Runway (${c.runway.toFixed(1)} mo / ${c.target} mo target)`}</h4>
+          <p>${state.lang === 'zh' ? '由第 1 步自动检测：跑道不足时，失业或意外会逼你在底部卖资产。' : 'Auto-checked from Step 1: thin runway forces selling at the bottom.'}</p>
+          <div class="audit-warn">${state.lang === 'zh' ? `建议：优先将现金补足至 ${fmt(c.spend * c.target)}，再扩大风险资产。` : `Fix: Build cash to ${fmt(c.spend * c.target)} before adding risk.`}</div>
+        </div>
+        <span style="font-size:12px;font-weight:600;padding:5px 12px;border-radius:980px;background:${c.runwayFlag ? 'rgba(217,48,37,0.1)' : 'rgba(29,131,72,0.1)'};color:${c.runwayFlag ? 'var(--red)' : 'var(--green)'};flex-shrink:0;">
+          ${c.runwayFlag ? (state.lang === 'zh' ? '待补足' : 'Low') : (state.lang === 'zh' ? '已达标' : 'Safe')}
+        </span>
+      </div>
+    `;
+    const auditHtml = runwayAutoHtml + AUDIT_LIST[state.lang].map((it) => {
       const checked = !!state.audit[it.key];
       return `
         <div class="audit-row ${checked ? 'flagged' : ''}">
