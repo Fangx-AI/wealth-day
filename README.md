@@ -25,7 +25,7 @@ A minimalist, zero-dependency, 100% local web app that turns the 20M-view X essa
 <br>
 
 <a href="https://fangx-ai.github.io/wealth-day/">
-  <img src="./docs/preview-hero.png" alt="Wealth Day First Screen" width="880">
+  <img src="./docs/preview-hero-v2.png" alt="Wealth Day First Screen" width="880">
 </a>
 
 </div>
