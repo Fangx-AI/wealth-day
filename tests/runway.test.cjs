@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { compareSavings, normalizeSpend } = require('../app.js');
+const { normalizeSpend, normalizeInput, compareSavings } = require('../app.js');
 
 test('minimum and near-minimum use the actual reduction', () => {
   for (const amount of [0, -500, '', undefined, 100]) {
@@ -19,4 +19,12 @@ test('a deficit consumes cash before it adds runway', () => {
   for (const [cash, gain] of [[0, 0], [1200, 0], [1600, 1]]) {
     assert.equal(compareSavings({ cash, income: 300, spend: 500 }).cutGain, gain);
   }
+});
+
+test('consistent input and restored values, including custom cash and invalid targets', () => {
+  for (const [key, raw, expected] of [
+    ['cash', 2345, 2345], ['cash', 310001, 310001], ['income', -5, 0], ['invest', -8, 0],
+    ['target', 0, 1], ['target', 99, 36], ['target', '2.6', 3], ['target', '', 6],
+    ['crashDays', -2, 1], ['crashDays', 45, 30], ['crashPct', 25, 30], ['crashPct', '40', 40],
+  ]) assert.equal(normalizeInput(key, raw), expected);
 });

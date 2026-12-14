@@ -21,7 +21,17 @@
   const MIN_SPEND = 100;
   function normalizeSpend(value) {
     const amount = Number(value);
-    return Number.isFinite(amount) ? Math.max(MIN_SPEND, Math.round(amount)) : MIN_SPEND;
+    return Number.isFinite(amount) ? Math.min(Number.MAX_SAFE_INTEGER, Math.max(MIN_SPEND, Math.round(amount))) : MIN_SPEND;
+  }
+
+  function normalizeInput(key, raw) {
+    const value = raw == null || String(raw).trim() === '' ? NaN : Number(raw);
+    const n = Number.isFinite(value) ? Math.round(value) : DEFAULT_STATE[key];
+    if (key === 'target') return Math.min(36, Math.max(1, n));
+    if (key === 'crashDays') return Math.min(30, Math.max(1, n));
+    if (key === 'crashPct') return [20, 30, 40].includes(n) ? n : DEFAULT_STATE.crashPct;
+    if (key === 'spend') return normalizeSpend(raw);
+    return Math.min(Number.MAX_SAFE_INTEGER, Math.max(0, Number.isFinite(value) ? n : 0));
   }
 
   function compareSavings({ cash, income, spend }) {
@@ -35,12 +45,14 @@
   }
 
   if (typeof document === 'undefined' && typeof module !== 'undefined') {
-    module.exports = { normalizeSpend, compareSavings };
+    module.exports = { normalizeSpend, normalizeInput, compareSavings };
     return;
   }
 
   let state = loadState();
-  state.spend = normalizeSpend(state.spend);
+  for (const key of ['cash', 'spend', 'income', 'invest', 'target', 'crashPct', 'crashDays']) {
+    state[key] = normalizeInput(key, state[key]);
+  }
   let displayedMonths = state.cash / Math.max(1, state.spend);
   let rafId = null;
 
@@ -309,14 +321,16 @@
   function syncInputs() {
     const maxCash = state.currency === 'USD' ? 100000 : 300000;
     const maxSpend = state.currency === 'USD' ? 15000 : 50000;
-    const stepCash = state.currency === 'USD' ? 500 : 1000;
+    for (const id of ['in-cash', 'in-spend', 'in-income', 'in-invest']) {
+      document.getElementById(id).step = 1;
+    }
     document.getElementById('in-spend').min = MIN_SPEND;
 
     const rCash = document.getElementById('rng-cash');
-    rCash.max = maxCash; rCash.step = stepCash; rCash.value = Math.min(maxCash, state.cash);
+    rCash.max = Math.max(maxCash, state.cash); rCash.step = 1; rCash.value = state.cash;
     paintSlider(rCash);
     const rSpend = document.getElementById('rng-spend');
-    rSpend.min = MIN_SPEND; rSpend.max = Math.max(maxSpend, state.spend); rSpend.value = state.spend;
+    rSpend.step = 1; rSpend.min = MIN_SPEND; rSpend.max = Math.max(maxSpend, state.spend); rSpend.value = state.spend;
     paintSlider(rSpend);
 
     document.getElementById('in-cash').value = state.cash;
@@ -542,39 +556,24 @@
     document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => goToStep(b.dataset.goto)));
 
     // Sync sliders & numeric inputs
-    document.getElementById('rng-cash').addEventListener('input', (e) => {
-      state.cash = Number(e.target.value) || 0;
-      document.getElementById('in-cash').value = state.cash;
-      saveState(); render();
-    });
-    document.getElementById('in-cash').addEventListener('input', (e) => {
-      state.cash = Math.max(0, Number(e.target.value) || 0);
-      document.getElementById('rng-cash').value = Math.min(Number(document.getElementById('rng-cash').max), state.cash);
-      saveState(); render();
-    });
-    document.getElementById('rng-spend').addEventListener('input', (e) => {
-      state.spend = normalizeSpend(e.target.value);
-      document.getElementById('in-spend').value = state.spend;
-      saveState(); render();
-    });
-    document.getElementById('in-spend').addEventListener('input', (e) => {
-      state.spend = normalizeSpend(e.target.value);
-      const slider = document.getElementById('rng-spend');
-      slider.max = Math.max(Number(slider.max), state.spend);
-      slider.value = state.spend;
-      saveState(); render();
-    });
-
-    document.getElementById('in-spend').addEventListener('blur', () => {
-      syncInputs();
-    });
-
-    [['in-income', 'income'], ['in-invest', 'invest'], ['in-target', 'target'], ['in-crash-pct', 'crashPct'], ['in-crash-days', 'crashDays']].forEach(([id, key]) => {
-      document.getElementById(id).addEventListener('input', (e) => {
-        state[key] = Number(e.target.value) || 0;
-        saveState(); render();
-      });
-    });
+    for (const [id, key] of [['cash', 'cash'], ['spend', 'spend'], ['income', 'income'],
+      ['invest', 'invest'], ['target', 'target'], ['crash-pct', 'crashPct'], ['crash-days', 'crashDays']]) {
+      const field = document.getElementById('in-' + id);
+      const slider = document.getElementById('rng-' + id);
+      function update(event) {
+        state[key] = normalizeInput(key, event.target.value);
+        if (slider) {
+          slider.max = Math.max(Number(slider.max), state[key]);
+          slider.value = state[key];
+        }
+        if (event.target === slider) field.value = state[key];
+        saveState();
+        render();
+      }
+      field.addEventListener('input', update);
+      field.addEventListener('blur', () => { field.value = state[key]; });
+      if (slider) slider.addEventListener('input', update);
+    }
     document.getElementById('in-crash-call').addEventListener('input', (e) => {
       state.crashCall = e.target.value; saveState(); render();
     });
