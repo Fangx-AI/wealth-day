@@ -18,7 +18,29 @@
     crashDays: 7,
   };
 
+  const MIN_SPEND = 100;
+  function normalizeSpend(value) {
+    const amount = Number(value);
+    return Number.isFinite(amount) ? Math.max(MIN_SPEND, Math.round(amount)) : MIN_SPEND;
+  }
+
+  function compareSavings({ cash, income, spend }) {
+    spend = normalizeSpend(spend);
+    const cutSpend = Math.max(MIN_SPEND, Math.round(spend * 0.8));
+    const cutAmt = spend - cutSpend;
+    const balance = cash + (income - spend) * 12;
+    const after = Math.max(0, balance + cutAmt * 12);
+    const base = Math.max(0, balance) / spend;
+    return { cutAmt, cutGain: after / cutSpend - base, raiseGain: after / spend - base };
+  }
+
+  if (typeof document === 'undefined' && typeof module !== 'undefined') {
+    module.exports = { normalizeSpend, compareSavings };
+    return;
+  }
+
   let state = loadState();
+  state.spend = normalizeSpend(state.spend);
   let displayedMonths = state.cash / Math.max(1, state.spend);
   let rafId = null;
 
@@ -186,7 +208,7 @@
 
   function compute() {
     const cash = Math.max(0, Number(state.cash) || 0);
-    const spend = Math.max(100, Number(state.spend) || 100);
+    const spend = normalizeSpend(state.spend);
     const income = Math.max(0, Number(state.income) || 0);
     const invest = Math.max(0, Number(state.invest) || 0);
     const target = Math.max(1, Number(state.target) || 6);
@@ -288,13 +310,13 @@
     const maxCash = state.currency === 'USD' ? 100000 : 300000;
     const maxSpend = state.currency === 'USD' ? 15000 : 50000;
     const stepCash = state.currency === 'USD' ? 500 : 1000;
-    const stepSpend = state.currency === 'USD' ? 100 : 500;
+    document.getElementById('in-spend').min = MIN_SPEND;
 
     const rCash = document.getElementById('rng-cash');
     rCash.max = maxCash; rCash.step = stepCash; rCash.value = Math.min(maxCash, state.cash);
     paintSlider(rCash);
     const rSpend = document.getElementById('rng-spend');
-    rSpend.max = maxSpend; rSpend.step = stepSpend; rSpend.value = Math.min(maxSpend, state.spend);
+    rSpend.min = MIN_SPEND; rSpend.max = Math.max(maxSpend, state.spend); rSpend.value = state.spend;
     paintSlider(rSpend);
 
     document.getElementById('in-cash').value = state.cash;
@@ -326,15 +348,21 @@
       : `Savings ${c.savingsRate.toFixed(0)}%`;
 
     // Quiet double-leverage whisper under spend slider
-    const cutAmt = Math.max(state.currency === 'USD' ? 200 : 500, Math.round((c.spend * 0.2) / 500) * 500 || 500);
-    const baseSave = Math.max(0, c.income - c.spend);
-    const base1y = (c.cash + baseSave * 12) / c.spend;
-    const raiseGain = ((c.cash + (baseSave + cutAmt) * 12) / c.spend) - base1y;
-    const cutSpend = Math.max(100, c.spend - cutAmt);
-    const cutGain = ((c.cash + (baseSave + cutAmt) * 12) / cutSpend) - base1y;
-    document.getElementById('leverage-whisper').textContent = state.lang === 'zh'
-      ? `若每月少花 ${fmt(cutAmt)}，1 年后多出 +${cutGain.toFixed(1)} 个月自由（比加薪同等金额多 ${Math.max(0, cutGain - raiseGain).toFixed(1)} 个月）`
-      : `Cutting ${fmt(cutAmt)}/mo adds +${cutGain.toFixed(1)} months in 1 year (+${Math.max(0, cutGain - raiseGain).toFixed(1)} mo faster than a raise).`;
+    const { cutAmt, cutGain, raiseGain } = compareSavings(c);
+    const extra = Math.max(0, cutGain - raiseGain).toFixed(1);
+    const zh = state.lang === 'zh';
+    let message;
+    if (!cutAmt) {
+      message = zh ? '已达到最低月支出，暂不计算节支效果。' : 'At the minimum monthly spend.';
+    } else if (cutGain === 0) {
+      message = zh ? `每月少花 ${fmt(cutAmt)} 后，一年后仍无剩余现金。`
+        : `Even after cutting ${fmt(cutAmt)}/mo, no cash would remain after one year.`;
+    } else {
+      message = zh
+        ? `若每月少花 ${fmt(cutAmt)}，1 年后多出 +${cutGain.toFixed(1)} 个月自由（比加薪同等金额多 ${extra} 个月）`
+        : `Cutting ${fmt(cutAmt)}/mo adds +${cutGain.toFixed(1)} months in 1 year (${extra} mo more than an equal raise).`;
+    }
+    document.getElementById('leverage-whisper').textContent = message;
 
     paintSlider(document.getElementById('rng-cash'));
     paintSlider(document.getElementById('rng-spend'));
@@ -525,14 +553,20 @@
       saveState(); render();
     });
     document.getElementById('rng-spend').addEventListener('input', (e) => {
-      state.spend = Math.max(500, Number(e.target.value) || 500);
+      state.spend = normalizeSpend(e.target.value);
       document.getElementById('in-spend').value = state.spend;
       saveState(); render();
     });
     document.getElementById('in-spend').addEventListener('input', (e) => {
-      state.spend = Math.max(100, Number(e.target.value) || 100);
-      document.getElementById('rng-spend').value = Math.min(Number(document.getElementById('rng-spend').max), state.spend);
+      state.spend = normalizeSpend(e.target.value);
+      const slider = document.getElementById('rng-spend');
+      slider.max = Math.max(Number(slider.max), state.spend);
+      slider.value = state.spend;
       saveState(); render();
+    });
+
+    document.getElementById('in-spend').addEventListener('blur', () => {
+      syncInputs();
     });
 
     [['in-income', 'income'], ['in-invest', 'invest'], ['in-target', 'target'], ['in-crash-pct', 'crashPct'], ['in-crash-days', 'crashDays']].forEach(([id, key]) => {
